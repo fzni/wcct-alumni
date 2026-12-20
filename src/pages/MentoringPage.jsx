@@ -52,29 +52,32 @@ export default function MentoringPage() {
     }
   }
 
+  const inputClass =
+    'w-full min-h-[48px] rounded-md border border-[#E5DFD3] px-3.5 py-2.5 text-base text-[#1E242B] bg-white'
+
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-10">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-10">
       <div>
-        <h1 className="font-serif text-3xl font-bold text-navy-900">
+        <h1 className="font-serif text-3xl sm:text-4xl font-bold text-[#0A192F]">
           Mentoring &amp; Career Help
         </h1>
-        <p className="mt-1.5 text-sm text-slate-600">
-          Connect with experienced WCCT alumni volunteering to guide cadets and junior graduates
-          across Army, Engineering, Software, Agriculture, Business, and Abroad Studies.
+        <div className="w-12 h-0.5 bg-[#B89347] my-3" />
+        <p className="text-base text-[#525C68]">
+          Connect with experienced WCCT alumni volunteering to guide cadets and junior graduates.
         </p>
       </div>
 
       {/* Field Filter Pills */}
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap gap-2.5">
         {fields.map((f) => (
           <button
             key={f}
             type="button"
             onClick={() => setSelectedField(f)}
-            className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition ${
+            className={`min-h-[44px] px-4 py-2 rounded-md text-sm font-medium transition ${
               selectedField === f
-                ? 'bg-navy-900 text-gold-400'
-                : 'bg-white border border-slate-300 text-slate-700 hover:border-navy-700'
+                ? 'bg-[#0A192F] text-white'
+                : 'bg-white border border-[#E5DFD3] text-[#1E242B] hover:border-[#B89347]'
             }`}
           >
             {f}
@@ -83,31 +86,30 @@ export default function MentoringPage() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
-        {/* Mentor Cards */}
-        <div className="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div className="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-5">
           {filteredMentors.map((m) => (
             <div
               key={m.id}
-              className={`bg-white rounded-2xl p-5 border shadow-xs transition flex flex-col justify-between ${
+              className={`group bg-white rounded-md p-6 border border-t-2 border-t-[#B89347] transition flex flex-col justify-between ${
                 preferredMentor?.id === m.id
-                  ? 'border-gold-500 ring-2 ring-gold-400/40'
-                  : 'border-slate-200'
+                  ? 'border-[#B89347] ring-2 ring-[#B89347]/30'
+                  : 'border-[#E5DFD3]'
               }`}
             >
               <div>
                 <div className="flex items-start gap-3">
                   <Avatar name={m.full_name} photoUrl={m.photo_url} size="md" />
                   <div className="min-w-0">
-                    <h3 className="font-semibold text-sm text-navy-900">{m.full_name}</h3>
-                    <div className="text-xs text-gold-600 font-medium">
+                    <h3 className="font-serif font-bold text-base text-[#0A192F]">{m.full_name}</h3>
+                    <div className="text-xs text-[#9E7C37] font-semibold mt-0.5">
                       Batch {m.batch_year} • {m.mentor_field || m.profession}
                     </div>
                   </div>
                 </div>
-                <div className="mt-3 space-y-1 text-xs text-slate-600">
+                <div className="mt-4 space-y-1.5 text-sm text-[#525C68]">
                   {m.organisation && (
-                    <div className="flex items-center gap-1.5">
-                      <Building2 className="w-3.5 h-3.5 text-gold-600" />
+                    <div className="flex items-start gap-2">
+                      <Building2 className="w-4 h-4 text-[#B89347] shrink-0 mt-1" />
                       <span>
                         {m.designation ? `${m.designation}, ` : ''}
                         {m.organisation}
@@ -115,13 +117,13 @@ export default function MentoringPage() {
                     </div>
                   )}
                   {(m.city || m.country) && (
-                    <div className="flex items-center gap-1.5">
-                      <MapPin className="w-3.5 h-3.5 text-gold-600" />
+                    <div className="flex items-start gap-2">
+                      <MapPin className="w-4 h-4 text-[#B89347] shrink-0 mt-1" />
                       <span>{[m.city, m.country].filter(Boolean).join(', ')}</span>
                     </div>
                   )}
                 </div>
-                {m.bio && <p className="mt-2.5 text-xs text-slate-600 line-clamp-3">{m.bio}</p>}
+                {m.bio && <p className="mt-3 text-sm text-[#525C68]">{m.bio}</p>}
               </div>
 
               <button
@@ -134,28 +136,24 @@ export default function MentoringPage() {
                   }))
                   setDone(false)
                 }}
-                className="mt-4 w-full py-2 rounded-lg bg-slate-100 hover:bg-gold-100 text-navy-900 text-xs font-semibold flex items-center justify-center gap-1.5 transition"
+                className="mt-5 w-full min-h-[48px] py-2.5 rounded-md bg-[#FAF8F4] hover:bg-[#F5EFE0] border border-[#E5DFD3] text-[#0A192F] text-sm font-semibold flex items-center justify-center gap-2 transition"
               >
-                <UserCheck className="w-3.5 h-3.5 text-gold-600" />
+                <UserCheck className="w-4 h-4 text-[#B89347]" />
                 {preferredMentor?.id === m.id ? 'Selected for Request' : 'Request Mentorship'}
               </button>
             </div>
           ))}
-          {filteredMentors.length === 0 && (
-            <div className="sm:col-span-2 bg-white rounded-2xl p-8 border border-slate-200 text-center text-sm text-slate-500">
-              No mentors listed in this specific field yet. You can still submit a general request
-              using the form.
-            </div>
-          )}
         </div>
 
-        {/* Request Help Form */}
-        <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs sticky top-24">
+        {/* Request Form */}
+        <div className="bg-white rounded-md p-6 border border-[#E5DFD3] border-t-2 border-t-[#B89347] lg:sticky lg:top-24">
           {done ? (
             <div className="text-center py-6 space-y-3">
-              <CheckCircle2 className="w-12 h-12 text-emerald-600 mx-auto" />
-              <h3 className="font-semibold text-lg text-navy-900">Mentoring Request Sent</h3>
-              <p className="text-xs text-slate-600">
+              <CheckCircle2 className="w-12 h-12 text-emerald-700 mx-auto" />
+              <h3 className="font-serif font-bold text-xl text-[#0A192F]">
+                Mentoring Request Sent
+              </h3>
+              <p className="text-sm text-[#525C68]">
                 Our Mentoring Coordinator will connect you with an appropriate alumnus mentor.
               </p>
               <button
@@ -163,16 +161,16 @@ export default function MentoringPage() {
                   setDone(false)
                   setPreferredMentor(null)
                 }}
-                className="px-4 py-2 bg-navy-900 text-white rounded-lg text-xs font-medium"
+                className="min-h-[48px] px-5 py-2.5 bg-[#0A192F] text-white rounded-md text-sm font-semibold"
               >
                 New Request
               </button>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="space-y-3.5">
-              <h2 className="font-serif text-xl font-bold text-navy-900">Request Career Help</h2>
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <h2 className="font-serif text-xl font-bold text-[#0A192F]">Request Career Help</h2>
               {preferredMentor && (
-                <div className="text-xs bg-gold-100 text-navy-900 px-3 py-2 rounded-lg flex items-center justify-between">
+                <div className="text-sm bg-[#F5EFE0] text-[#0A192F] px-3.5 py-2.5 rounded-md flex items-center justify-between">
                   <span>
                     Mentor: <strong>{preferredMentor.full_name}</strong>
                   </span>
@@ -187,7 +185,7 @@ export default function MentoringPage() {
               )}
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <label className="block text-sm font-semibold text-[#1E242B] mb-1.5">
                   Your Name *
                 </label>
                 <input
@@ -195,55 +193,54 @@ export default function MentoringPage() {
                   type="text"
                   value={form.mentee_name}
                   onChange={(e) => setForm({ ...form, mentee_name: e.target.value })}
-                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                  className={inputClass}
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
-                    Batch / Current Class
-                  </label>
-                  <input
-                    type="text"
-                    value={form.batch_year}
-                    onChange={(e) => setForm({ ...form, batch_year: e.target.value })}
-                    placeholder="e.g. 2024"
-                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
-                    Phone / WhatsApp
-                  </label>
-                  <input
-                    type="text"
-                    value={form.phone}
-                    onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
-                  />
-                </div>
+              <div>
+                <label className="block text-sm font-semibold text-[#1E242B] mb-1.5">
+                  Batch / Current Class
+                </label>
+                <input
+                  type="text"
+                  value={form.batch_year}
+                  onChange={(e) => setForm({ ...form, batch_year: e.target.value })}
+                  placeholder="e.g. 2024"
+                  className={inputClass}
+                />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">Email *</label>
+                <label className="block text-sm font-semibold text-[#1E242B] mb-1.5">
+                  Phone / WhatsApp
+                </label>
+                <input
+                  type="text"
+                  value={form.phone}
+                  onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                  className={inputClass}
+                />
+              </div>
+
+              <div>
+                <label className="block text-sm font-semibold text-[#1E242B] mb-1.5">Email *</label>
                 <input
                   required
                   type="email"
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
-                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                  className={inputClass}
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <label className="block text-sm font-semibold text-[#1E242B] mb-1.5">
                   Field of Guidance *
                 </label>
                 <select
                   value={form.field}
                   onChange={(e) => setForm({ ...form, field: e.target.value })}
-                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white"
+                  className={inputClass}
                 >
                   {MENTOR_FIELDS.map((f) => (
                     <option key={f} value={f}>
@@ -254,7 +251,7 @@ export default function MentoringPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <label className="block text-sm font-semibold text-[#1E242B] mb-1.5">
                   What guidance do you need? *
                 </label>
                 <textarea
@@ -262,15 +259,14 @@ export default function MentoringPage() {
                   rows={3}
                   value={form.message}
                   onChange={(e) => setForm({ ...form, message: e.target.value })}
-                  placeholder="Share your goals, target university/exam, or questions..."
-                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                  className="w-full rounded-md border border-[#E5DFD3] px-3.5 py-2.5 text-base text-[#1E242B]"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-sm font-semibold transition"
+                className="w-full min-h-[48px] py-3 rounded-md bg-[#B89347] hover:bg-[#9E7C37] text-white text-base font-semibold transition"
               >
                 {submitting ? 'Submitting...' : 'Submit Mentoring Request'}
               </button>

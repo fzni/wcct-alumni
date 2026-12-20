@@ -21,14 +21,14 @@ export default function Avatar({ name, photoUrl, size = 'md' }) {
       <img
         src={photoUrl}
         alt={name}
-        className={`${sizeClasses[size] || sizeClasses.md} rounded-full object-cover border-2 border-gold-500/40 shrink-0 bg-navy-900`}
+        className={`${sizeClasses[size] || sizeClasses.md} rounded-full object-cover border-2 border-[#B89347]/50 group-hover:border-[#B89347] transition shrink-0 bg-[#0A192F]`}
       />
     )
   }
 
   return (
     <div
-      className={`${sizeClasses[size] || sizeClasses.md} rounded-full bg-navy-900 text-gold-400 font-semibold flex items-center justify-center border-2 border-gold-500/40 shrink-0 tracking-wide`}
+      className={`${sizeClasses[size] || sizeClasses.md} rounded-full bg-[#0A192F] text-[#CCA85C] font-serif font-semibold flex items-center justify-center border-2 border-[#B89347]/50 group-hover:border-[#B89347] transition shrink-0 tracking-wide`}
       aria-label={name}
     >
       {getInitials(name)}

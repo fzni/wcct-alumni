@@ -37,50 +37,53 @@ export default function ContactAdminModal({ alumnus, onClose }) {
     }
   }
 
+  const inputClass =
+    'w-full min-h-[48px] rounded-md border border-[#E5DFD3] px-3.5 py-2 text-base text-[#1E242B] bg-white'
+
   return (
-    <div className="fixed inset-0 z-50 bg-navy-950/70 backdrop-blur-xs flex items-center justify-center p-4">
-      <div className="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
-        <div className="bg-navy-900 text-white px-5 py-4 flex items-center justify-between">
+    <div className="fixed inset-0 z-50 bg-[#06101E]/75 backdrop-blur-xs flex items-center justify-center p-4">
+      <div className="bg-white rounded-md max-w-md w-full shadow-2xl border border-[#E5DFD3] overflow-hidden">
+        <div className="bg-[#0A192F] text-white px-5 py-4 flex items-center justify-between border-b-2 border-[#B89347]">
           <div className="flex items-center gap-2">
-            <ShieldCheck className="w-5 h-5 text-gold-500" />
-            <h3 className="font-semibold text-base">Contact via Alumni Admin</h3>
+            <ShieldCheck className="w-5 h-5 text-[#CCA85C]" />
+            <h3 className="font-serif font-bold text-base">Contact via Alumni Admin</h3>
           </div>
           <button
             onClick={onClose}
-            className="text-slate-300 hover:text-white p-1 rounded-lg"
+            className="text-slate-300 hover:text-white p-1"
             aria-label="Close modal"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        <div className="p-5">
+        <div className="p-6">
           {done ? (
             <div className="text-center py-6 space-y-3">
-              <CheckCircle2 className="w-12 h-12 text-emerald-600 mx-auto" />
-              <h4 className="font-semibold text-lg text-navy-900">Request Forwarded</h4>
-              <p className="text-sm text-slate-600">
+              <CheckCircle2 className="w-12 h-12 text-emerald-700 mx-auto" />
+              <h4 className="font-serif font-bold text-xl text-[#0A192F]">Request Forwarded</h4>
+              <p className="text-sm text-[#525C68]">
                 The WCCT Alumni Secretariat has received your request to connect with{' '}
-                <span className="font-medium text-navy-900">{alumnus.full_name}</span> and will
-                relay your message privately.
+                <strong className="text-[#0A192F]">{alumnus.full_name}</strong> and will relay
+                your message privately.
               </p>
               <button
                 onClick={onClose}
-                className="mt-2 px-5 py-2.5 bg-navy-900 text-white rounded-lg text-sm font-medium hover:bg-navy-800"
+                className="min-h-[48px] px-6 py-2.5 bg-[#0A192F] text-white rounded-md text-sm font-semibold"
               >
                 Close
               </button>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="space-y-3.5">
-              <p className="text-xs text-slate-600 bg-slate-50 border border-slate-200 rounded-lg p-3">
-                <strong className="text-navy-900">{alumnus.full_name}</strong> (Batch{' '}
-                {alumnus.batch_year}) has chosen to keep direct contact details private. Submit
-                your message below and our admin team will forward it.
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <p className="text-sm text-[#525C68] bg-[#FAF8F4] border border-[#E5DFD3] rounded-md p-3.5">
+                <strong className="text-[#0A192F]">{alumnus.full_name}</strong> (Batch{' '}
+                {alumnus.batch_year}) keeps direct contact details private. Submit your message
+                below and our admin team will forward it.
               </p>
 
               <div>
-                <label className="block text-xs font-medium text-slate-700 mb-1">
+                <label className="block text-sm font-semibold text-[#1E242B] mb-1">
                   Your Full Name *
                 </label>
                 <input
@@ -88,40 +91,38 @@ export default function ContactAdminModal({ alumnus, onClose }) {
                   type="text"
                   value={form.full_name}
                   onChange={(e) => setForm({ ...form, full_name: e.target.value })}
-                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-gold-500"
-                  placeholder="e.g. Saad Ahmed"
+                  className={inputClass}
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 mb-1">
-                    Your Batch (if alumnus)
+                  <label className="block text-sm font-semibold text-[#1E242B] mb-1">
+                    Your Batch
                   </label>
                   <input
                     type="text"
                     value={form.batch_year}
                     onChange={(e) => setForm({ ...form, batch_year: e.target.value })}
-                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-gold-500"
                     placeholder="e.g. 2014"
+                    className={inputClass}
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 mb-1">
-                    Your Phone / WhatsApp
+                  <label className="block text-sm font-semibold text-[#1E242B] mb-1">
+                    Your Phone
                   </label>
                   <input
                     type="text"
                     value={form.phone}
                     onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-gold-500"
-                    placeholder="+92 300 ..."
+                    className={inputClass}
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-slate-700 mb-1">
+                <label className="block text-sm font-semibold text-[#1E242B] mb-1">
                   Your Email *
                 </label>
                 <input
@@ -129,39 +130,37 @@ export default function ContactAdminModal({ alumnus, onClose }) {
                   type="email"
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
-                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-gold-500"
-                  placeholder="you@example.com"
+                  className={inputClass}
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-slate-700 mb-1">
-                  Message / Purpose of Connection *
+                <label className="block text-sm font-semibold text-[#1E242B] mb-1">
+                  Message / Purpose *
                 </label>
                 <textarea
                   required
                   rows={3}
                   value={form.message}
                   onChange={(e) => setForm({ ...form, message: e.target.value })}
-                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-gold-500"
-                  placeholder="Briefly introduce yourself and why you would like to connect..."
+                  className="w-full rounded-md border border-[#E5DFD3] px-3.5 py-2.5 text-base"
                 />
               </div>
 
-              {error && <p className="text-xs text-red-600">{error}</p>}
+              {error && <p className="text-sm text-red-700">{error}</p>}
 
-              <div className="flex justify-end gap-2 pt-1">
+              <div className="flex justify-end gap-2.5 pt-1">
                 <button
                   type="button"
                   onClick={onClose}
-                  className="px-4 py-2 text-sm font-medium text-slate-600 hover:text-slate-900"
+                  className="min-h-[48px] px-4 py-2 text-sm font-semibold text-[#525C68]"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="px-4 py-2 bg-navy-900 text-white rounded-lg text-sm font-medium hover:bg-navy-800 disabled:opacity-60"
+                  className="min-h-[48px] px-5 py-2 bg-[#B89347] hover:bg-[#9E7C37] text-white rounded-md text-sm font-semibold disabled:opacity-60"
                 >
                   {submitting ? 'Sending...' : 'Send via Admin'}
                 </button>
